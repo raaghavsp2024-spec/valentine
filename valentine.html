@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: pink;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      top: 50%;
+      transform: translateY(-50%);
+      margin: auto;
+      width: fit-content;
+    }
+
+    h1 {
+      color: #ff2f7d;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      margin: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .yes {
+      background: #ffc0cb;
+    }
+
+    .yeahhh {
+      background: #ff4d88;
+      color: white;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 26px;
+      animation: float 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    .final-text {
+      position: fixed;
+      bottom: 40px;
+      width: 100%;
+      text-align: center;
+      font-size: 26px;
+      color: #ff1f6d;
+      font-weight: bold;
+      display: none;
+      z-index: 3;
+    }
+
+    .plea {
+      margin-top: 15px;
+      font-size: 20px;
+      color: #ff1f6d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>WILL YOU BE MY VALENTINE PAPA !?</h1>
+    <button class="yes" onclick="beg()">Yes</button>
+    <button class="yeahhh" onclick="celebrate()">Ofcc babyy 😘</button>
+    <div class="plea" id="pleaText"></div>
+  </div>
+
+  <div class="final-text" id="finalText">
+    AWW, MWAHHHHHH😘 CUTIEE PIEE 😘
+  </div>
+
+  <script>
+    let emojiInterval;
+    let yesClicks = 0;
+    let eCount = 2;
+    let sadCount = 0;
+
+    function startBackground(emoji) {
+      emojiInterval = setInterval(() => {
+        const e = document.createElement("div");
+        e.className = "emoji";
+        e.innerText = emoji;
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.animationDuration = 4 + Math.random() * 3 + "s";
+        document.body.appendChild(e);
+
+        setTimeout(() => e.remove(), 6000);
+      }, 200);
+    }
+
+    // Start with hearts
+    startBackground("💖");
+
+    function beg() {
+      yesClicks++;
+      const plea = document.getElementById("pleaText");
+
+      if (yesClicks === 1) {
+        plea.innerText = "Aww, pleasee papa";
+      } else {
+        eCount++;
+        sadCount++;
+
+        const sadEmojis = "😔".repeat(sadCount);
+        const pleaseText = "pleas" + "e".repeat(eCount);
+
+        plea.innerText = `${sadEmojis} ${pleaseText} papa`;
+      }
+    }
+
+    function celebrate() {
+      clearInterval(emojiInterval);
+      document.querySelectorAll(".emoji").forEach(e => e.remove());
+
+      startBackground("😘");
+
+      setTimeout(() => {
+        document.getElementById("finalText").style.display = "block";
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
+
